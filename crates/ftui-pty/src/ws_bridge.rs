@@ -17,7 +17,7 @@ use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant};
 
-use frankenterm_core::flow_control::{
+use crate::flow_control::{
     FlowControlConfig, FlowControlPolicy, FlowControlSnapshot, InputEventClass, LatencyWindowMs,
     QueueDepthBytes, RateWindowBps,
 };
@@ -936,7 +936,7 @@ impl FlowControlBridgeState {
     }
 
     /// Evaluate the policy and update internal hard-cap/pause state.
-    fn evaluate(&mut self) -> frankenterm_core::flow_control::FlowControlDecision {
+    fn evaluate(&mut self) -> crate::flow_control::FlowControlDecision {
         let snapshot = self.build_snapshot();
         let decision = self.policy.evaluate(snapshot);
 

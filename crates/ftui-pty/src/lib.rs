@@ -36,6 +36,9 @@ pub mod pty_process;
 /// In-memory virtual terminal state machine for testing.
 pub mod virtual_terminal;
 
+/// Deterministic flow-control policy used by the WS bridge.
+pub mod flow_control;
+
 /// WebSocket-to-PTY bridge for remote terminal sessions.
 pub mod ws_bridge;
 
